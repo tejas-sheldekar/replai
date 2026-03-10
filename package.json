@@ -1,0 +1,33 @@
+{
+  "name": "replai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered omnichannel customer support platform for Indian SMBs",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=api",
+    "dev:dashboard": "turbo run dev --filter=dashboard",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:migrate": "pnpm --filter db db:migrate",
+    "db:seed": "pnpm --filter db db:seed",
+    "db:generate": "pnpm --filter db db:generate",
+    "db:studio": "pnpm --filter db db:studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.5.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "ioredis": "^5.4.0"
+    }
+  }
+}

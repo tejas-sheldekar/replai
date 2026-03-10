@@ -1,0 +1,65 @@
+# =============================================================================
+# Replai — Local Development Infrastructure
+# Run: docker-compose up -d
+# =============================================================================
+
+services:
+  # PostgreSQL 16 with pgvector extension for embeddings
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: replai-postgres
+    environment:
+      POSTGRES_DB: replai
+      POSTGRES_USER: replai
+      POSTGRES_PASSWORD: replai_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U replai -d replai"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis 7 for BullMQ queues, session cache, rate limiting, pub/sub
+  redis:
+    image: redis:7-alpine
+    container_name: replai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+  # Minio — S3-compatible object storage for media files
+  minio:
+    image: minio/minio:latest
+    container_name: replai-minio
+    environment:
+      MINIO_ROOT_USER: replai_minio
+      MINIO_ROOT_PASSWORD: replai_minio_secret
+    ports:
+      - "9000:9000"   # API
+      - "9001:9001"   # Console
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

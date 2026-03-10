@@ -1,0 +1,26 @@
+{
+  "name": "@replai/ai-engine",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/orchestrator.ts",
+  "types": "./src/orchestrator.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "lint": "echo 'lint not configured yet'"
+  },
+  "dependencies": {
+    "@replai/db": "workspace:*",
+    "@replai/shared": "workspace:*",
+    "@replai/providers": "workspace:*",
+    "@prisma/client": "^6.3.0",
+    "@anthropic-ai/sdk": "^0.39.0",
+    "openai": "^4.80.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^3.0.0"
+  }
+}
